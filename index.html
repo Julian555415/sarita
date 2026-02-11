@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Sarita 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background:black;
+    color:white;
+    font-family:'Segoe UI', sans-serif;
+    text-align:center;
+}
+
+/* Fondo estrellas */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.seccion{
+    position:absolute;
+    width:100%;
+    top:50%;
+    transform:translateY(-50%);
+    padding:20px;
+}
+
+h1{
+    font-size:38px;
+    color:#ff4da6;
+    text-shadow:0 0 20px #ff4da6;
+}
+
+.nombre{
+    font-size:55px;
+    color:#ff66b2;
+    text-shadow:0 0 30px #ff66b2, 0 0 60px #ff1493;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+#mensaje{
+    width:85%;
+    margin:auto;
+    font-size:20px;
+    line-height:1.6;
+    min-height:120px;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    background:#ff4da6;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:white;
+    color:#ff4da6;
+    box-shadow:0 0 20px #ff4da6;
+}
+
+.corazon{
+    position:absolute;
+    color:#ff4da6;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxia"></canvas>
+
+<!-- PANTALLA 1 -->
+<div class="seccion" id="pantalla1">
+    <h1>Hola Sarita 💖</h1>
+    <div id="mensaje"></div>
+    <button onclick="mostrarMensaje()">Toca aquí 💌</button>
+</div>
+
+<!-- PANTALLA 2 -->
+<div class="seccion" id="pantalla2" style="display:none;">
+    <div class="nombre">Sarita 💕</div>
+    <p>
+ No es algo muy grande,  
+        pero lo hice pensando en ti.  
+        <br><br>
+
+        Quería hacer algo diferente,  
+        algo que no fuera un simple mensaje.  
+        <br><br>
+
+        Sé que a veces te saco la rabia y te enojas conmigo, pero sabes que a pesar de que nos peleemos tú serás la mejor amiga que se me haya cruzado en el camino,  
+       <br><br>
+
+        Y pues quería que supieras que eres muy especial para mí.💖  
+        P. D. Espero que te guste no puedo darte rosas de lejos entonces te hice esto jajjajajajaja 
+        <br><br>
+ 
+    </p>
+    <button onclick="volver()">⬅ Volver</button>
+</div>
+
+<script>
+// 🌌 FONDO ESTRELLAS
+const canvas = document.getElementById("galaxia");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let estrellas = [];
+for(let i=0;i<180;i++){
+    estrellas.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2
+    });
+}
+
+function animar(){
+    ctx.fillStyle="black";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    estrellas.forEach(e=>{
+        ctx.beginPath();
+        ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
+        ctx.fill();
+    });
+    requestAnimationFrame(animar);
+}
+animar();
+
+// 💖 CORAZONES SUAVES
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML="💖";
+    corazon.style.left=Math.random()*100+"vw";
+    corazon.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(corazon);
+    setTimeout(()=>corazon.remove(),6000);
+}
+setInterval(crearCorazon,400);
+
+// ✍️ EFECTO MÁQUINA DE ESCRIBIR
+const texto = `Hoy no solo escribí código… escribí algo pensando en ti.
+
+Puede que sea solo una página sencilla,
+pero detrás de cada línea hay tiempo, intención y cariño.
+
+Eres una persona muy importante para mí,
+y quería que lo supieras de una forma diferente.
+
+Gracias por ser me mejor amiga, Sarita💖  
+
+toca el voton`;
+
+let i=0;
+function escribir(){
+    if(i<texto.length){
+        document.getElementById("mensaje").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir,35);
+    }
+}
+escribir();
+
+// 🔁 CAMBIO DE PANTALLAS
+function mostrarMensaje(){
+    document.getElementById("pantalla1").style.display="none";
+    document.getElementById("pantalla2").style.display="block";
+}
+
+function volver(){
+    document.getElementById("pantalla2").style.display="none";
+    document.getElementById("pantalla1").style.display="block";
+}
+</script>
+
+</body>
+</html>
